@@ -88,14 +88,14 @@ void sl_bt_on_event(sl_bt_msg_t *evt)
                 printf("LED: OFF\r\n");
             }
         }
-        // --- XỬ LÝ LUỒNG DỮ LIỆU SỐ (TERMINAL) ---
-        else if (attribute_handle == gattdb_terminal_data) {
-            // ĐÃ SỬA: Thay đổi putchar() bằng printf("%u ") để đón dữ liệu số nguyên 8-bit
-            for (uint8_t i = 0; i < length; i++) {
-                printf("%u ", payload[i]);
-            }
-            printf("\r\n");
-        }
+
+        // --- XỬ LÝ CHUỖI TERMINAL (ĐỔI LẠI ĐỂ HIỆN CHỮ) ---
+                else if (attribute_handle == gattdb_terminal_data) {
+                    for (uint8_t i = 0; i < length; i++) {
+                        putchar(payload[i]); // In trực tiếp dạng ký tự ASCII (H, E, L, L, O)
+                    }
+                    printf("\r\n");
+                }
         break;
     }
 
@@ -120,13 +120,13 @@ void sl_bt_on_event(sl_bt_msg_t *evt)
             }
         }
         // --- XỬ LÝ LUỒNG DỮ LIỆU SỐ (TERMINAL) ---
-        else if (attribute_handle == gattdb_terminal_data) {
-            // ĐÃ SỬA: Đồng bộ hóa định dạng hiển thị cho kịch bản B
-            for (uint8_t i = 0; i < length; i++) {
-                printf("%u ", payload[i]);
-            }
-            printf("\r\n");
-        }
+        // --- XỬ LÝ CHUỖI TERMINAL (ĐỔI LẠI ĐỂ HIỆN CHỮ) ---
+                else if (attribute_handle == gattdb_terminal_data) {
+                    for (uint8_t i = 0; i < length; i++) {
+                        putchar(payload[i]); // In trực tiếp dạng ký tự ASCII (H, E, L, L, O)
+                    }
+                    printf("\r\n");
+                }
 
         // Bắt buộc phản hồi lại cho Client
         sl_bt_gatt_server_send_user_write_response(conn, attribute_handle, SL_STATUS_OK);
